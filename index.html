@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sawa: Email marketing that makes you money</title>
+<meta name="description" content="Sawa runs your email marketing end to end and makes you more money. Founded by Ziad Hassan at Harvard Business School." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f6f7;
+    --ink:#14161c;
+    --muted:#79808c;
+    --line:#e4e7ea;
+    --accent:#2f62d8;
+    --accent2:#6f8ee0;
+    --accent3:#5b6577;
+    --card:#ffffff;
+    --shadow:0 30px 70px -28px rgba(25,35,60,.26);
+    --shadow-sm:0 14px 34px -16px rgba(25,35,60,.2);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  a{color:inherit}
+
+  /* animated mesh background */
+  .mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .mesh i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.3}
+  .mesh .m1{width:560px;height:560px;background:radial-gradient(circle,#d6e2f6,transparent 70%);top:-140px;left:-120px;animation:drift1 18s ease-in-out infinite}
+  .mesh .m2{width:520px;height:520px;background:radial-gradient(circle,#e4e8ee,transparent 70%);top:8%;right:-160px;animation:drift2 22s ease-in-out infinite}
+  .mesh .m3{width:480px;height:480px;background:radial-gradient(circle,#dfe4ee,transparent 70%);top:52%;left:8%;animation:drift3 26s ease-in-out infinite}
+  @keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,50px)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-70px,60px)}}
+  @keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-50px)}}
+  .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;backdrop-filter:blur(12px);background:rgba(251,250,247,.55);border-bottom:1px solid transparent;transition:.3s}
+  nav.scrolled{border-color:var(--line);background:rgba(251,250,247,.88)}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Instrument Serif',serif;font-size:26px}
+  nav .links{display:flex;gap:28px;align-items:center}
+  nav .links a{text-decoration:none;font-size:14px;font-weight:500;opacity:.75;transition:opacity .2s}
+  nav .links a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;padding:12px 22px;border-radius:100px;
+    font-size:14px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;border:none;cursor:pointer}
+  .btn:hover{transform:translateY(-2px);background:var(--accent);box-shadow:0 12px 28px -8px rgba(255,111,94,.6)}
+  .btn.big{padding:16px 30px;font-size:16px}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .btn.li{background:#0a66c2}.btn.li:hover{background:#004182;box-shadow:0 12px 28px -8px rgba(10,102,194,.6)}
+  @media(max-width:760px){nav .links a:not(.btn){display:none}}
+
+  section{position:relative;z-index:2}
+
+  /* ===== HERO ===== */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;z-index:2;overflow:hidden}
+  .hero .flow{position:absolute;inset:0;z-index:0;width:100%;height:100%}
+  .hero .cglow{position:absolute;width:460px;height:460px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);left:-600px;top:-600px;z-index:1;filter:blur(8px);
+    background:radial-gradient(circle,rgba(47,98,216,.16),transparent 60%)}
+  .hero .badge,.hero h1,.hero .lead,.hero .sub,.hero .cta-row,.hero .scroll-hint{position:relative;z-index:3}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted);
+    padding:8px 16px;border:1px solid var(--line);border-radius:100px;background:rgba(255,255,255,.7);margin-bottom:30px;
+    animation:fadeUp .8s .1s both}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,111,94,.5)}70%{box-shadow:0 0 0 9px rgba(255,111,94,0)}100%{box-shadow:0 0 0 0 rgba(255,111,94,0)}}
+  .hero h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(84px,17vw,220px);line-height:1;letter-spacing:-3px;margin-bottom:16px;display:flex;justify-content:center;color:var(--ink)}
+  .anim .hero h1{animation:hbreathe 6s ease-in-out 3.4s infinite}
+  @keyframes hbreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .hero h1 .lm{display:inline-block;line-height:1;padding:0}
+  .hero h1 .l{display:inline-block;transform-origin:center bottom;transform:translateY(-260%) rotate(-16deg) scaleX(1.4) scaleY(1.4);opacity:0;filter:blur(12px)}
+  .anim .hero h1 .l{animation:drop 1.55s cubic-bezier(.22,.55,.35,1) both}
+  .hero h1 .l.dot{color:var(--accent)}
+  @keyframes drop{
+    0%{transform:translateY(-260%) rotate(-16deg) scaleX(1.4) scaleY(1.4);opacity:0;filter:blur(12px)}
+    18%{transform:translateY(-165%) rotate(-11deg) scaleX(1.3) scaleY(1.3);opacity:1;filter:blur(3px)}
+    40%{transform:translateY(-120%) rotate(-8deg) scaleX(1.22) scaleY(1.22);filter:blur(0)}
+    58%{transform:translateY(0%) rotate(0deg) scaleX(.86) scaleY(1.2)}
+    69%{transform:translateY(0%) rotate(0deg) scaleX(1.18) scaleY(.72)}
+    80%{transform:translateY(-18%) rotate(1.5deg) scaleX(.95) scaleY(1.09)}
+    90%{transform:translateY(0%) rotate(0deg) scaleX(1.03) scaleY(.95)}
+    100%{transform:translateY(0%) rotate(0deg) scaleX(1) scaleY(1);opacity:1}
+  }
+  .anim .hero h1 .lm:nth-child(1) .l{animation-delay:.10s}
+  .anim .hero h1 .lm:nth-child(2) .l{animation-delay:.28s}
+  .anim .hero h1 .lm:nth-child(3) .l{animation-delay:.46s}
+  .anim .hero h1 .lm:nth-child(4) .l{animation-delay:.64s}
+  .anim .hero h1 .lm:nth-child(5) .l{animation-delay:.86s}
+  .hero .lead{font-size:clamp(22px,2.8vw,34px);max-width:720px;line-height:1.28;margin:8px auto 16px;font-weight:600;animation:fadeUp .9s .25s both}
+  .hero .lead b{color:var(--accent)}
+  .hero .sub{font-size:16px;color:var(--muted);max-width:520px;margin:0 auto 34px;line-height:1.6;animation:fadeUp .9s .35s both}
+  .hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .9s .45s both}
+
+  /* floating email chips around hero */
+  .chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-sm);
+    font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px;z-index:1}
+  .chip small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+  .chip .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
+  .chip.c1{top:20%;left:9%;animation:flo 7s ease-in-out infinite}
+  .chip.c2{top:30%;right:8%;animation:flo 8s ease-in-out .6s infinite}
+  .chip.c3{bottom:24%;left:13%;animation:flo 9s ease-in-out .3s infinite}
+  .chip.c4{bottom:28%;right:12%;animation:flo 7.5s ease-in-out .9s infinite}
+  @keyframes flo{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-18px) rotate(var(--r,0deg))}}
+  @media(max-width:900px){.chip{display:none}}
+  .scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.7}
+  .scroll-hint span{width:1px;height:32px;background:var(--muted);animation:scrolldrop 1.8s infinite}
+  @keyframes scrolldrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ===== WHAT SAWA DOES ===== */
+  .sawa{padding:120px 0 130px}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 60px}
+  .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  .sec-head h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,6vw,74px);line-height:1;letter-spacing:-1.5px}
+  .sec-head h2 em{font-style:italic;color:var(--accent)}
+  .sec-head p{color:var(--muted);margin-top:20px;font-size:18px;line-height:1.6}
+
+  /* pipeline */
+  .pipe{display:flex;align-items:stretch;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:56px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;width:220px;text-align:left;box-shadow:var(--shadow-sm);position:relative}
+  .step .n{font-family:'Instrument Serif',serif;font-size:30px;color:var(--accent);line-height:1;margin-bottom:12px}
+  .step h4{font-size:16px;font-weight:700;margin-bottom:6px}
+  .step p{font-size:13.5px;color:var(--muted);line-height:1.5}
+  .arrow{display:flex;align-items:center;justify-content:center;width:44px;color:var(--accent2);font-size:22px;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+  @media(max-width:900px){.pipe{flex-direction:column;align-items:center}.arrow{transform:rotate(90deg);height:36px}}
+
+  /* stat strip */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:840px;margin:0 auto 50px}
+  .stat{background:linear-gradient(160deg,#fff,#eff4ff);border:1px solid var(--line);border-radius:20px;padding:30px 24px;text-align:center;box-shadow:var(--shadow-sm)}
+  .stat .num{font-family:'Instrument Serif',serif;font-size:52px;line-height:1;color:var(--accent)}
+  .stat .lbl{color:var(--muted);font-size:14px;margin-top:10px;font-weight:500}
+  @media(max-width:760px){.stats{grid-template-columns:1fr}}
+  .sawa-cta{text-align:center}
+
+  /* ===== ZIAD - FLOWING TIMELINE ===== */
+  .journey{position:relative;padding:110px 0 120px}
+  .tl{position:relative;max-width:960px;margin:56px auto 0;padding:0 24px}
+  .tl-spine{position:absolute;left:50%;top:10px;bottom:10px;width:2px;transform:translateX(-50%);background:var(--line);border-radius:2px;overflow:hidden}
+  .tl-spine i{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+  .tl-item{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin:38px 0}
+  .tl-media{grid-column:1;justify-self:end}
+  .tl-text{grid-column:2;justify-self:start}
+  .tl-item.right .tl-media{grid-column:2;justify-self:start}
+  .tl-item.right .tl-text{grid-column:1;justify-self:end;text-align:right}
+  .tl-dot{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent);
+    transform:translate(-50%,-50%) scale(0);box-shadow:0 0 0 6px rgba(47,98,216,.10);transition:transform .5s cubic-bezier(.2,1.5,.4,1) .1s}
+  .tl-item.in .tl-dot{transform:translate(-50%,-50%) scale(1)}
+  .tl-media{width:min(340px,84%);aspect-ratio:4/3;border-radius:18px;overflow:hidden;position:relative;box-shadow:var(--shadow);
+    background:#dfe6f0;animation:tlfloat var(--d,7s) ease-in-out var(--dl,0s) infinite}
+  .tl-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .tl-media .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6f92;
+    font-family:'Instrument Serif',serif;font-size:24px;text-align:center;padding:16px}
+  @keyframes tlfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .tl-text{max-width:370px}
+  .tl-year{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .tl-text h4{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.05;letter-spacing:-.5px;margin-bottom:10px}
+  .tl-text p{font-size:15px;line-height:1.6;color:var(--muted)}
+  .tl-media,.tl-text{opacity:0;transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+  .tl-media{transform:translateX(-44px)}
+  .tl-item.right .tl-media{transform:translateX(44px)}
+  .tl-text{transform:translateX(44px)}
+  .tl-item.right .tl-text{transform:translateX(-44px)}
+  .tl-item.in .tl-media,.tl-item.in .tl-text{opacity:1;transform:none}
+  @media(max-width:760px){
+    .tl{max-width:520px}
+    .tl-spine{left:20px}
+    .tl-item{grid-template-columns:1fr;gap:16px;margin:26px 0 26px 50px}
+    .tl-media,.tl-text,.tl-item.right .tl-media,.tl-item.right .tl-text{grid-column:1;justify-self:start;text-align:left;transform:translateY(26px)}
+    .tl-dot{left:-30px}
+    .tl-item.in .tl-media,.tl-item.in .tl-text{transform:none}
+  }
+
+  /* ===== LINKEDIN MARQUEE ===== */
+  .li{padding:90px 0 120px;overflow:hidden}
+  .marquee{display:flex;gap:22px;width:max-content;animation:scrollx 42s linear infinite}
+  .marquee.rev{animation-direction:reverse;margin-top:22px;animation-duration:50s}
+  .marquee:hover{animation-play-state:paused}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+  .post{width:340px;flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);white-space:normal}
+  .post .phead{display:flex;gap:10px;padding:15px 15px 9px}
+  .post .pav{width:44px;height:44px;border-radius:50%;flex:0 0 auto;background:#e6e9ee;color:#5b6577;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;overflow:hidden}
+  .post .pav img{width:100%;height:100%;object-fit:cover}
+  .post .pname{font-size:14px;font-weight:700;line-height:1.15;display:flex;align-items:center;gap:5px}
+  .post .inbadge{background:#0a66c2;color:#fff;font-size:8.5px;font-weight:700;border-radius:3px;padding:1px 3px}
+  .post .psub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.3}
+  .post .ptime{font-size:12px;color:var(--muted);margin-top:2px}
+  .post .ptext{padding:2px 15px 12px;font-size:13.5px;line-height:1.5;color:#2b2f38}
+  .post .ptext b{font-weight:600}
+  .post .ptext .more{color:var(--muted)}
+  .post .pimg{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#eef1f5,#e2e7ee);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;border-top:1px solid var(--line);overflow:hidden}
+  .post .pimg span{font-size:12px;font-weight:600;color:#98a1b0;max-width:80%;line-height:1.4}
+  .post .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#fff}
+  .post .preact{display:flex;align-items:center;gap:7px;padding:11px 15px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+  .post .like{width:19px;height:19px;border-radius:50%;background:#0a66c2;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .li-cta{text-align:center;margin-top:56px}
+  .fade-edge{position:relative}
+  .fade-edge::before,.fade-edge::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:3;pointer-events:none}
+  .fade-edge::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+  .fade-edge::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+
+  /* ===== FOOTER ===== */
+  footer{padding:60px 0 70px;text-align:center;border-top:1px solid var(--line);position:relative;z-index:2}
+  footer .logo{justify-content:center;margin-bottom:14px}
+  footer p{color:var(--muted);font-size:13px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="mesh"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+<div class="grain"></div>
+
+<nav id="nav">
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="8" fill="url(#lg)"/><path d="M8 15.5c0 1.4 1.4 2.5 3.4 2.5 2 0 3.3-.9 3.3-2.3 0-3-6.4-1.4-6.4-4.4 0-1.3 1.2-2.3 3.1-2.3 1.8 0 3 .9 3.1 2.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="26" y2="26"><stop stop-color="#2f6bed"/><stop offset="1" stop-color="#0f9e8e"/></linearGradient></defs></svg>
+    Sawa
+  </div>
+  <div class="links">
+    <a href="#what">What we do</a>
+    <a href="#ziad">Founder</a>
+    <a href="#linkedin">Writing</a>
+    <a href="#" class="btn">Free Email Audit</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <canvas class="flow" id="flow"></canvas>
+  <div class="cglow" id="cglow"></div>
+
+  <div class="badge"><span class="dot"></span>Built at the HBS Rock Center for Entrepreneurship</div>
+  <h1 class="kt" aria-label="Sawa"><span class="lm"><span class="l">S</span></span><span class="lm"><span class="l">a</span></span><span class="lm"><span class="l">w</span></span><span class="lm"><span class="l">a</span></span><span class="lm"><span class="l dot">.</span></span></h1>
+  <p class="lead">We run your email marketing end-to-end, and <b>make you more money.</b></p>
+  <p class="sub">No dashboards to learn. No playbooks to write. We handle strategy, copy, and sends, so your list finally turns into revenue.</p>
+  <div class="cta-row">
+    <a href="#" class="btn big">Visit Sawa →</a>
+    <a href="#what" class="btn big ghost">See how it works</a>
+  </div>
+  <div class="scroll-hint">Scroll<span></span></div>
+</header>
+
+<!-- ===== WHAT SAWA DOES ===== -->
+<section class="sawa" id="what">
+  <div class="sec-head reveal">
+    <span class="kicker">What Sawa does</span>
+    <h2>Your email list is a goldmine.<br><em>We do the digging.</em></h2>
+    <p>Most brands sit on an email list worth millions and never touch it. Sawa is your fully done-for-you email team. We own the whole engine, you keep the revenue.</p>
+  </div>
+
+  <div class="pipe reveal">
+    <div class="step"><div class="n">01</div><h4>We audit &amp; strategize</h4><p>We map your funnel and find the money hiding in your list.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">02</div><h4>We write everything</h4><p>Campaigns, newsletters, and flows, all in your voice.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">03</div><h4>We send &amp; optimize</h4><p>We test, tweak, and scale. You just watch revenue grow.</p></div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="num" data-count="100" data-suffix="%">0%</div><div class="lbl">Done-for-you. Zero lifting on your end.</div></div>
+    <div class="stat"><div class="num" data-count="24" data-suffix="/7">0</div><div class="lbl">Your email engine, always running.</div></div>
+    <div class="stat"><div class="num">End&#8209;to&#8209;end</div><div class="lbl">Strategy, copy, and sends. One team.</div></div>
+  </div>
+
+  <div class="sawa-cta reveal">
+    <a href="#" class="btn big">Get your free email audit →</a>
+  </div>
+</section>
+
+<!-- ===== ZIAD - FLOWING TIMELINE ===== -->
+<section class="journey" id="ziad">
+  <div class="sec-head reveal">
+    <span class="kicker">The founder</span>
+    <h2>The making of <em>Ziad Hassan.</em></h2>
+    <p>From a cybercafé in El Jadida, Morocco to Harvard Business School. Talent is universal, opportunity is not.</p>
+  </div>
+
+  <div class="tl">
+    <div class="tl-spine"><i id="tlfill"></i></div>
+
+    <div class="tl-item left" style="--d:7s;--dl:0s">
+      <div class="tl-dot"></div>
+      <div class="tl-media" style="background:linear-gradient(150deg,#e7edf6,#ccd8e9)"><div class="ph">El Jadida</div></div>
+      <div class="tl-text"><span class="tl-year">The origin</span><h4>El Jadida, Morocco</h4><p>A cybercafé, Math Olympiads, and one belief that never left me: talent is universal, opportunity is not.</p></div>
+    </div>
+
+    <div class="tl-item right" style="--d:8s;--dl:.4s">
+      <div class="tl-dot"></div>
+      <div class="tl-media" style="background:linear-gradient(150deg,#eaeef7,#d3dcec)"><div class="ph">Northeastern</div></div>
+      <div class="tl-text"><span class="tl-year">2015 – 2020</span><h4>Northeastern University</h4><p>A full scholarship. Summa Cum Laude, a BS + MS in engineering, and the friends who shaped everything.</p></div>
+    </div>
+
+    <div class="tl-item left" style="--d:7.6s;--dl:.2s">
+      <div class="tl-dot"></div>
+      <div class="tl-media" style="background:linear-gradient(150deg,#e7edf6,#ccd8e9)"><div class="ph">BCG &amp; Amazon</div></div>
+      <div class="tl-text"><span class="tl-year">Internships</span><h4>BCG &amp; Amazon</h4><p>Consulting and robotics at two giants, plus a thousand coffee chats that quietly became referrals.</p></div>
+    </div>
+
+    <div class="tl-item right" style="--d:8.4s;--dl:.5s">
+      <div class="tl-dot"></div>
+      <div class="tl-media" style="background:linear-gradient(150deg,#eaeef7,#d3dcec)"><div class="ph">Early Admit</div></div>
+      <div class="tl-text"><span class="tl-year">Sold, 2023</span><h4>Early Admit</h4><p>My first startup. Built it, scaled it across five categories with two friends, and sold it.</p></div>
+    </div>
+
+    <div class="tl-item left" style="--d:7.2s;--dl:.3s">
+      <div class="tl-dot"></div>
+      <div class="tl-media"><img src="images/steven-bartlett.png" alt="Cannes Lions"></div>
+      <div class="tl-text"><span class="tl-year">2024</span><h4>Cannes Lions</h4><p>One of the greatest weeks of my life, among founders and creators from around the world.</p></div>
+    </div>
+
+    <div class="tl-item right" style="--d:8s;--dl:.15s">
+      <div class="tl-dot"></div>
+      <div class="tl-media"><img src="images/cannes-harvard.png" alt="Harvard Business School"></div>
+      <div class="tl-text"><span class="tl-year">Now</span><h4>Harvard · Building Sawa</h4><p>Building Sawa at the HBS Rock Center, alongside 60 founders. The best work is still ahead.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LINKEDIN MARQUEE ===== -->
+<section class="li" id="linkedin">
+  <div class="sec-head reveal">
+    <span class="kicker">Very active on LinkedIn</span>
+    <h2>Ziad writes <em>5× a week.</em></h2>
+    <p>On building in public, backing underdogs, and the unglamorous work behind an overnight success.</p>
+  </div>
+
+  <div class="fade-edge">
+    <div class="marquee" id="row1"></div>
+    <div class="marquee rev" id="row2"></div>
+  </div>
+
+  <div class="li-cta reveal">
+    <a href="#" class="btn big li">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      Follow Ziad on LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><svg width="24" height="24" viewBox="0 0 26 26" fill="none"><rect width="26" height="26" rx="8" fill="url(#lg2)"/><path d="M8 15.5c0 1.4 1.4 2.5 3.4 2.5 2 0 3.3-.9 3.3-2.3 0-3-6.4-1.4-6.4-4.4 0-1.3 1.2-2.3 3.1-2.3 1.8 0 3 .9 3.1 2.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="26" y2="26"><stop stop-color="#2f6bed"/><stop offset="1" stop-color="#0f9e8e"/></linearGradient></defs></svg> Sawa</div>
+  <p>Email marketing that makes you money. Founded by Ziad Hassan · Boston, MA</p>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+
+  // trigger the majestic "Sawa" drop only once fonts are ready (so it plays on the real typeface)
+  (function(){
+    let fired=false;
+    function go(){
+      if(fired)return;fired=true;
+      requestAnimationFrame(()=>{
+        document.documentElement.classList.add('anim');
+        setTimeout(()=>{ if(window.__shock) window.__shock(); },2350); // ripple as the last letter lands
+      });
+    }
+    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);}
+    addEventListener('load',go);
+    setTimeout(go,700); // safety fallback
+  })();
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+    if(e.target.querySelector('[data-count]'))runCounters(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // count-up
+  function runCounters(scope){
+    scope.querySelectorAll('[data-count]').forEach(el=>{
+      if(el.dataset.done)return;el.dataset.done=1;
+      const target=+el.dataset.count,suf=el.dataset.suffix||'';let cur=0;
+      const t=setInterval(()=>{cur+=Math.ceil(target/40);if(cur>=target){cur=target;clearInterval(t);}el.textContent=cur+suf;},22);
+    });
+  }
+
+  // build LinkedIn marquee (duplicated for seamless loop)
+  const posts=[
+    {lead:"Email is dead!",body:" That's exactly what the people who have no idea what they're talking about say.",img:"“Email is dead” — 30 years of the same headline. Email users only kept climbing.",src:"images/email-is-dead.svg",time:"4w",likes:74,comments:13},
+    {lead:"We're flying to Cannes.",body:" My close friend Miles Francis and I just locked in our spots at Cannes Lions.",img:"At the Harvard Business School sign, on the way to Cannes.",src:"images/cannes-harvard.png",time:"1w · Edited",likes:118,comments:21},
+    {lead:"I asked Mel Robbins for advice.",body:" Here is what she said: “Who's stopping you from doing the things you want to do? It's only you. Stop with the excuses and get to work.”",img:"With Mel Robbins at Cannes Lions.",src:"images/mel-robbins.png",time:"1w · Edited",likes:342,comments:47},
+    {lead:"The Diary Of A CEO is the 9th biggest podcast in the world.",body:" I recently met their founder Steven Bartlett at Cannes.",img:"With Steven Bartlett at Cannes Lions.",src:"images/steven-bartlett.png",time:"3d",likes:72,comments:11},
+    {lead:"I haven't posted on LinkedIn in exactly one year.",body:" Maybe now is a good time to reintroduce myself. I'm Ziad, raised in El Jadida, Morocco. Today I'm at Harvard building my second startup.",img:null,src:null,time:"2w",likes:842,comments:96},
+  ];
+  const thumb='<svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><path d="M2 21h4V9H2v12zM23 10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>';
+  const card=p=>`<article class="post">
+    <div class="phead"><div class="pav">ZH</div><div>
+      <div class="pname">Ziad Hassan <span class="inbadge">in</span></div>
+      <div class="psub">A Harvard Founder at Cannes Lions</div>
+      <div class="ptime">${p.time} · Public</div>
+    </div></div>
+    <div class="ptext"><b>${p.lead}</b>${p.body} <span class="more">…more</span></div>
+    ${p.img?`<div class="pimg"><span>${p.img}</span>${p.src?`<img src="${p.src}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`:''}
+    <div class="preact"><span class="like">${thumb}</span> ${p.likes} · ${p.comments} comments</div>
+  </article>`;
+  const r1=posts.map(card).join('');
+  document.getElementById('row1').innerHTML=r1+r1;
+  const r2=[...posts].reverse().map(card).join('');
+  document.getElementById('row2').innerHTML=r2+r2;
+
+  // subtle magnetic parallax on hero chips
+  addEventListener('mousemove',e=>{
+    const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    document.querySelectorAll('.chip').forEach((c,i)=>{const f=(i%2?14:-14);c.style.marginLeft=x*f+'px';c.style.marginTop=y*f+'px';});
+  });
+
+  // ===== hero: interactive flow-field canvas =====
+  (function(){
+    const cv=document.getElementById('flow');if(!cv)return;
+    const ctx=cv.getContext('2d');const hero=document.querySelector('.hero');
+    const DPR=Math.min(window.devicePixelRatio||1,2);
+    let W,H,ps=[];const mouse={x:-9999,y:-9999};let t=0;
+    function resize(){
+      W=cv.width=hero.clientWidth*DPR;H=cv.height=hero.clientHeight*DPR;
+      cv.style.width=hero.clientWidth+'px';cv.style.height=hero.clientHeight+'px';
+      const N=Math.min(240,Math.floor(hero.clientWidth/6));
+      ps=[];for(let i=0;i<N;i++)ps.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0});
+      ctx.fillStyle='#f5f6f7';ctx.fillRect(0,0,W,H);
+    }
+    resize();addEventListener('resize',resize);
+    // majestic shockwave when the word lands (called by the drop trigger)
+    window.__shock=function(){const cx=W/2,cy=H*0.42;for(const p of ps){const dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;const boost=22*(1-Math.min(1,d/(W*0.6)));p.vx+=dx/d*boost;p.vy+=dy/d*boost;}};
+    hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();mouse.x=(e.clientX-r.left)*DPR;mouse.y=(e.clientY-r.top)*DPR;
+      const g=document.getElementById('cglow');if(g){g.style.left=(e.clientX-r.left)+'px';g.style.top=(e.clientY-r.top)+'px';}});
+    hero.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-9999;const g=document.getElementById('cglow');if(g){g.style.left='-600px';g.style.top='-600px';}});
+    function angle(x,y){return (Math.sin(x*0.0016+t)+Math.cos(y*0.0016-t*0.8))*Math.PI;}
+    (function tick(){
+      t+=0.001;
+      ctx.fillStyle='rgba(245,246,247,0.024)';ctx.fillRect(0,0,W,H);
+      ctx.lineWidth=1.3*DPR;ctx.lineCap='round';
+      for(const p of ps){
+        const a=angle(p.x,p.y);
+        p.vx+=Math.cos(a)*0.16;p.vy+=Math.sin(a)*0.16;
+        const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy,R=155*DPR;
+        if(d2<R*R){const d=Math.sqrt(d2)||1,f=(R-d)/R;p.vx+=dx/d*f*3.0;p.vy+=dy/d*f*3.0;}
+        p.vx*=0.945;p.vy*=0.945;
+        const nx=p.x+p.vx,ny=p.y+p.vy;
+        const sp=Math.min(1,(Math.abs(p.vx)+Math.abs(p.vy))/7);
+        ctx.strokeStyle='rgba(47,98,216,'+(0.07+sp*0.24)+')';
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
+        p.x=nx;p.y=ny;
+        if(p.x<0||p.x>W||p.y<0||p.y>H){p.x=Math.random()*W;p.y=Math.random()*H;p.vx=p.vy=0;}
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  // ===== magnetic hero buttons =====
+  document.querySelectorAll('.hero .btn').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
+      b.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.35)+'px,'+((e.clientY-r.top-r.height/2)*0.5)+'px)';});
+    b.addEventListener('mouseleave',()=>{b.style.transform='';});
+  });
+
+  // ===== flowing timeline: reveal + self-drawing spine =====
+  (function(){
+    const tl=document.querySelector('.tl');if(!tl)return;
+    const fill=document.getElementById('tlfill');
+    const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.3});
+    document.querySelectorAll('.tl-item').forEach(el=>tio.observe(el));
+    let ticking=false;
+    function frame(){
+      ticking=false;
+      const r=tl.getBoundingClientRect();
+      let p=(window.innerHeight*0.5-r.top)/r.height;
+      p=Math.min(1,Math.max(0,p));
+      fill.style.height=(p*100)+'%';
+    }
+    addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
+    addEventListener('resize',frame);frame();
+  })();
+</script>
+</body>
+</html>
